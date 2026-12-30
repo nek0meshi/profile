@@ -1,2 +1,7 @@
 .vscode
 .DS_Store
+
+# Astro
+node_modules/
+dist/
+.astro/

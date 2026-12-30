@@ -16,3 +16,6 @@ playwright-report/
 
 # 管理のセッションの状態（.claude/agents/issue-manager.md）
 .agents/
+
+# PR に貼るスクリーンショット（scripts/pr-screenshots.ts が書く）
+.pr-screenshots/

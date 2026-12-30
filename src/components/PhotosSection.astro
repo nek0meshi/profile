@@ -1,23 +1,37 @@
 ---
+import { getImage } from 'astro:assets'
+import { getOrderedData } from '../content'
 import AppContainer from './AppContainer.astro'
-import Photos from './Photos.tsx'
+import Photos, { type Photo } from './Photos.tsx'
 
-const photos = [
-  'DSC03381.jpeg',
-  'DSC04099.JPG',
-  'DSC04722.JPG',
-  'DSC04772.JPG',
-  'DSC08398.JPG',
-  'DSC06286.JPG',
-  'DSC08311.JPG',
-  'DSC01744.jpeg',
-  'DSC01992.jpeg',
-  'DSC02177.jpeg',
-  'DSC02182.jpeg',
-  'DSC04930.JPG',
-]
+const photos: Photo[] = await Promise.all(
+  (await getOrderedData('photos')).map(async (data) => {
+    // 一覧: 3列（タブレットは2列、モバイルは1列）で表示する
+    const thumb = await getImage({
+      src: data.image,
+      // 3:2 の写真（2400x1600）が整数の大きさになる幅にする。縦横比がずれると表示の高さが変わる
+      width: 1200,
+      widths: [600, 1200],
+      sizes: '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw',
+    })
+    // ライトボックス: 全画面で表示する
+    const full = await getImage({ src: data.image, width: 2400 })
+
+    return {
+      alt: data.alt,
+      thumb: {
+        src: thumb.src,
+        srcSet: thumb.srcSet.attribute,
+        sizes: String(thumb.attributes.sizes),
+        width: Number(thumb.attributes.width),
+        height: Number(thumb.attributes.height),
+      },
+      full: full.src,
+    }
+  }),
+)
 ---
 
 <AppContainer id="photos" title="PHOTOS">
-  <Photos client:visible base={import.meta.env.BASE_URL} photos={photos} />
+  <Photos client:idle photos={photos} />
 </AppContainer>

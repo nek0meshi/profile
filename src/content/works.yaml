@@ -1,0 +1,58 @@
+- id: shogi-board
+  title: 将棋盤
+  url: https://github.com/nek0meshi/shogi-board
+  description: 将棋盤を製作。駒を動かしたり、相手の駒を取ったり、成ったりすることができる。TypeScriptやVue3のの学習も兼ねて製作。
+  techStacks:
+    - Vue.js3
+    - TypeScript
+  image: ../assets/links/shogi.jpg
+- id: profile
+  title: Profile
+  url: https://github.com/nek0meshi/profile
+  description: 本サイト。エンジニアとしてのスキル・経歴・リンク集の紹介や、HTML/CSSの学習のため製作。
+  techStacks:
+    - HTML/CSS
+    - Nuxt.js
+    - SCSS
+  image: ../assets/links/profile.jpg
+- id: tetris
+  title: Tetris
+  url: https://github.com/nek0meshi/tetris
+  description: テトリスゲーム。TypeScript・Reactの学習のため製作。
+  techStacks:
+    - TypeScript
+    - React
+  image: ../assets/links/tetris.jpg
+- id: todo-list
+  title: TODOリスト
+  url: https://github.com/nek0meshi/todo-list
+  description: 単純なTODOリスト。Go言語の学習のため製作。
+  techStacks:
+    - Golang
+    - Vue.js3
+    - Bulma
+  image: ../assets/links/todo-list.jpg
+- id: typing
+  title: タイピングゲーム
+  url: https://github.com/nek0meshi/typing
+  description: 単純なタイピングゲーム。TypeScript・Vue.js3の学習のため製作。
+  techStacks:
+    - Vue.js3
+    - TypeScript
+  image: ../assets/links/typing.jpg
+- id: blog
+  title: ブログ
+  url: https://yushi-dev.hatenablog.com/
+  description: 現職の入社後に始めたブログ。学習の記録としての記事が多く、イベント観覧や読んだ書籍に関する記事もある。はてなブログ。2020/06〜現在。
+  techStacks: []
+  image: ../assets/links/hatenablog-logotype.svg
+- id: profile-v1
+  title: Profile v1
+  url: https://github.com/nek0meshi/profile/tree/master/v1
+  description: プロフィールページの過去バージョン。エンジニアとしてのスキル・経歴・リンク集の紹介や、HTML/CSSの学習のため製作。
+  techStacks:
+    - HTML/CSS
+    - Nuxt.js
+    - SCSS
+    - bulma
+  image: ../assets/links/profile-v1.jpg

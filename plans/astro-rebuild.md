@@ -10,8 +10,8 @@
   - 扱う: 見た目を v3 と同じにした作り直し、見た目の変わらない改善、デプロイの切り替え、v1〜v3 の片付け、AI 向けの指示（CLAUDE.md など）
   - 扱わない: 見た目の改善、内容（経歴・スキル・リンク）の更新。どちらも「その後の課題」に回す
 - 現在地
-  - 済: 方針（スタック・置き場所・ホスティング・進め方・Git の運用）を決めた。「1. 雛形」と「2. 移植」の作業をした（ブランチ `chore/astro-scaffold`。「2. 移植」は未 commit）
-  - 未: 「3. 見た目の変わらない改善」以降
+  - 済: 方針（スタック・置き場所・ホスティング・進め方・Git の運用）を決めた。「1. 雛形」「2. 移植」「3. 見た目の変わらない改善」の作業をした（ブランチ `chore/astro-scaffold`。「3.」は未 commit）
+  - 未: 「4. 切り替え」以降
 
 ## 決定事項
 
@@ -38,8 +38,8 @@
 ├── astro.config.ts        # site, base: '/profile/', React, Tailwind
 ├── biome.json             # v1/〜v3/ を対象から外す
 ├── src/
-│   ├── content.config.ts  # zod でスキーマを定義する
-│   ├── content/           # history.yaml, skills.yaml, works.yaml, photos.yaml
+│   ├── content.config.ts  # zod でスキーマを定義する（content.ts は YAML の順に並べる関数）
+│   ├── content/           # history.yaml, skills.yaml, skill-others.yaml, works.yaml, photos.yaml
 │   ├── assets/            # hero.jpg, photos/, links/（<Image> で最適化する）
 │   ├── layouts/Base.astro # meta・OG のタグ
 │   ├── components/        # セクションごとの *.astro、AppHeader.tsx（メニュー）、Photos.tsx（ライトボックス）
@@ -94,6 +94,17 @@
 - meta と OG のタグを付ける（OG 画像は手で作った1枚）
 - 移植の間だけ外した Biome の a11y のルール（`biome.json` の `overrides`）を戻す。`useHtmlLang` は `lang` を付けるまで外したままにする
 - 終わったと判断する条件: VRT で v3 との差がない（画像の部分を除く）
+- 結果（2026-12-30）: VRT の7件が通った（写真と作品の画像は mask）。動きのテスト（`tests/behavior.spec.ts`、8件）も足して通った
+  - 内容は `src/content/*.yaml` に移した。`getCollection` は id の順に返すので、loader で YAML の順を `order` として持たせ、`src/content.ts` の `getOrderedData` で並べている
+  - 画像: 作品の画像と写真は `src/assets/` に移して WebP に変換した。写真の一覧は 600px と 1200px、ライトボックスは 2400px。ヒーロー画像は背景なので `getImage` で WebP にした
+    - 写真の幅は、3:2 の縦横比が整数で保てる幅にした（400px にすると 400x267 になり、表示の高さが 0.3px ずれた）
+  - 出力の容量は 5.2MB（v3 は 103MB）。JS は 244KB で、大半はヘッダーと写真の island が使う React
+  - 写真の island は `client:idle` にした。`client:visible` だと、Tab で写真に移ってすぐ Enter を押したときに、まだ動いていなかった
+  - ナビのリンクは `<a href="#…">` と `.section-title` の `scroll-margin-top: 80px` にし、v3 の JS のスクロールをやめた。スムーズスクロールは `prefers-reduced-motion: no-preference` のときだけ
+  - メニューは、閉じている間に `inert` を付け、Esc でも閉じるようにした
+  - ライトボックスは `<dialog>` にし、Esc と左右の矢印キーで操作できるようにした
+  - フェードインは `IntersectionObserver` にした（`src/scripts/fade-in.ts`）。v3 と違い、読み込んだ時点で画面に入っているカードも表示される
+  - OG 画像は `scripts/make-og-image.ts` でヒーロー画像に名前を重ねて作った（`public/og.jpg`）
 
 ### 4. 切り替え
 

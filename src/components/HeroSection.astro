@@ -1,5 +1,9 @@
 ---
-import hero from '../assets/hero.jpg'
+import { getImage } from 'astro:assets'
+import heroSource from '../assets/hero.jpg'
+
+// 背景画像として使うので <Image> ではなく getImage で変換する（元は 1440px）
+const hero = await getImage({ src: heroSource, format: 'webp' })
 ---
 
 <div

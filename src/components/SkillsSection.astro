@@ -1,65 +1,11 @@
 ---
+import { getOrderedData } from '../content'
 import AppContainer from './AppContainer.astro'
 
-const skills = [
-  {
-    title: 'PHP',
-    experience: '実務6年',
-    description:
-      'サーバサイドではPHPを使う機会が多い。Laravelを中心に、CakePHP2も経験がある。',
-  },
-  {
-    title: 'JavaScript',
-    experience: '実務5年',
-    description:
-      '既存システムへの部分的なTypeScript・React導入を担当。Vue.js・jQueryを過去に利用。',
-  },
-  {
-    title: 'iOS/swift',
-    experience: '実務1年',
-    description: '受託開発にて、業務システムの制作などで利用。',
-  },
-  {
-    title: 'HTML/CSS',
-    experience: '実務1年',
-    description:
-      'SCSS・CSS Modulesも実務で利用。本ページは学習も兼ねて作成した。',
-  },
-  {
-    title: 'Python',
-    experience: '実務3ヶ月/実務外2年',
-    description:
-      '主に、学生時代の研究活動で利用した。numpy/pandas等を利用した統計解析や、簡単なシステム操作のUI作成など。',
-  },
-  {
-    title: '資格など',
-    experience: '-',
-    description:
-      '基本情報技術者試験, 応用情報技術者, TOEIC 770点, 給与計算実務能力検定 2級',
-  },
-]
-const skillOthers = [
-  'DB設計',
-  'SQL',
-  'Java',
-  'C++',
-  'C#',
-  'Objective-C',
-  'Go',
-  'AngularJS',
-  'Nuxt.js',
-  'Next.js',
-  'Vite',
-  'Styled Components',
-  'MUI',
-  'AWS',
-  'Line Messaging API',
-  'LIFF',
-  'Docker',
-  'Vagrant',
-  'GitHub',
-  'GitLab',
-]
+const skills = await getOrderedData('skills')
+const skillOthers = (await getOrderedData('skillOthers')).map(
+  (other) => other.name,
+)
 ---
 
 <AppContainer id="skills" title="SKILLS">
@@ -80,22 +26,9 @@ const skillOthers = [
 </AppContainer>
 
 <script>
-// 要素の位置までスクロールしたらフェードインする（v3 と同じ動き）
-const elements = document.querySelectorAll('.skill-card-fade-in')
-const windowH = window.innerHeight
+import { fadeIn } from '../scripts/fade-in'
 
-window.addEventListener('scroll', () => {
-  // 係数
-  const k = 1.1
-
-  for (const e of elements) {
-    if (windowH > e.getBoundingClientRect().top * k) {
-      e.classList.add('show')
-    } else {
-      e.classList.remove('show')
-    }
-  }
-})
+fadeIn('.skill-card-fade-in')
 </script>
 
 <style>
@@ -153,5 +86,13 @@ window.addEventListener('scroll', () => {
 
 .skill-card-fade-in.show {
   animation: fadein 0.5s 0.1s ease-in forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-card-fade-in,
+  .skill-card-fade-in.show {
+    opacity: 1;
+    animation: none;
+  }
 }
 </style>

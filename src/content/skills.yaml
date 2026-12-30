@@ -1,0 +1,24 @@
+- id: php
+  title: PHP
+  experience: 実務6年
+  description: サーバサイドではPHPを使う機会が多い。Laravelを中心に、CakePHP2も経験がある。
+- id: javascript
+  title: JavaScript
+  experience: 実務5年
+  description: 既存システムへの部分的なTypeScript・React導入を担当。Vue.js・jQueryを過去に利用。
+- id: ios-swift
+  title: iOS/swift
+  experience: 実務1年
+  description: 受託開発にて、業務システムの制作などで利用。
+- id: html-css
+  title: HTML/CSS
+  experience: 実務1年
+  description: SCSS・CSS Modulesも実務で利用。本ページは学習も兼ねて作成した。
+- id: python
+  title: Python
+  experience: 実務3ヶ月/実務外2年
+  description: 主に、学生時代の研究活動で利用した。numpy/pandas等を利用した統計解析や、簡単なシステム操作のUI作成など。
+- id: certifications
+  title: 資格など
+  experience: "-"
+  description: "基本情報技術者試験, 応用情報技術者, TOEIC 770点, 給与計算実務能力検定 2級"

@@ -1,0 +1,108 @@
+.photoCard {
+  width: calc(33% - 5px);
+  margin-bottom: 30px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.photoCard:hover {
+  filter: brightness(80%);
+}
+
+@media (max-width: 1024px) {
+  .photoCard {
+    width: calc(50% - 5px);
+  }
+}
+
+@media (max-width: 768px) {
+  .photoCard {
+    width: 100%;
+  }
+}
+
+/* LightBox */
+.lightBox {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  background-color: #000;
+  cursor: pointer;
+  transition: all 0.5s ease;
+}
+
+.lightBox.leaving {
+  opacity: 0;
+}
+
+.image {
+  max-width: calc(100% - 150px);
+  max-height: 90%;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .image {
+    max-width: 100%;
+  }
+}
+
+.arrowButton {
+  position: relative;
+  background-color: #333;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.arrowButton::after {
+  content: '';
+  position: absolute;
+  top: calc(50px / 2 - 15px);
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+}
+
+.arrowButton.leftArrow::after {
+  border-right: 15px solid #aaa;
+  left: calc(50px / 2 - 15px * 2 / 3);
+}
+
+.arrowButton.rightArrow::after {
+  border-left: 15px solid #aaa;
+  right: calc(50px / 2 - 15px * 2 / 3);
+}
+
+.arrowButton.hasNext {
+  opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+  .arrowButton {
+    position: fixed;
+    top: 0;
+    width: 100px;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .arrowButton::after {
+    display: none;
+  }
+
+  .arrowButton.leftArrow {
+    left: 0;
+  }
+
+  .arrowButton.rightArrow {
+    right: 0;
+  }
+
+  .arrowButton.hasNext {
+    opacity: 0;
+  }
+}

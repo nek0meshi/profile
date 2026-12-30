@@ -10,8 +10,8 @@
   - 扱う: 見た目を v3 と同じにした作り直し、見た目の変わらない改善、デプロイの切り替え、v1〜v3 の片付け、AI 向けの指示（CLAUDE.md など）
   - 扱わない: 見た目の改善、内容（経歴・スキル・リンク）の更新。どちらも「その後の課題」に回す
 - 現在地
-  - 済: 方針（スタック・置き場所・ホスティング・進め方・Git の運用）を決めた。「1. 雛形」の作業をした（ブランチ `chore/astro-scaffold`、未 commit）
-  - 未: 「2. 移植」以降
+  - 済: 方針（スタック・置き場所・ホスティング・進め方・Git の運用）を決めた。「1. 雛形」と「2. 移植」の作業をした（ブランチ `chore/astro-scaffold`。「2. 移植」は未 commit）
+  - 未: 「3. 見た目の変わらない改善」以降
 
 ## 決定事項
 
@@ -42,22 +42,23 @@
 │   ├── content/           # history.yaml, skills.yaml, works.yaml, photos.yaml
 │   ├── assets/            # hero.jpg, photos/, links/（<Image> で最適化する）
 │   ├── layouts/Base.astro # meta・OG のタグ
-│   ├── components/        # セクションごとの *.astro、Lightbox.tsx、NavMenu.tsx
+│   ├── components/        # セクションごとの *.astro、AppHeader.tsx（メニュー）、Photos.tsx（ライトボックス）
 │   ├── styles/global.css  # Tailwind と @theme
 │   └── pages/index.astro
 ├── public/                # favicon, icon, og.png。片付けの後は凍結した v1・v3 も置く
-├── tests/vrt.spec.ts
+├── playwright.config.ts
+├── tests/                 # vrt.spec.ts、serve.ts（/profile/ の下で配信するサーバー）
 ├── plans/                 # このドキュメント
 └── v1/ v2/ v3/            # 片付けで消す
 ```
 
-- 写真は `v3/public/photos/` から `src/assets/photos/` に移す。中身が同じファイルなので、git の容量は増えない
+- 写真は「2. 移植」で縮めた（「2. 移植」の結果）。「3.」で `src/assets/photos/` に移す
 - 移行の間は v1〜v3 と Astro のサイトの設定ファイルが直下に並ぶ。Biome と TypeScript の対象から `v1/`〜`v3/` を外す
 - `docs/` は使わない。今のデプロイ（`.github/workflows/pages.yml` と `Makefile`）が、`docs/` を build の出力先にしたり消したりしているため
 
 ## 進め方
 
-ブランチと PR を段階ごとに分ける。
+1つのブランチ（`chore/astro-scaffold`）で進め、段階ごとに commit する。
 
 ### 1. 雛形
 
@@ -71,6 +72,13 @@
 - v3 のセクション（Header・Hero・About・History・Skills・Links・Photos・Footer）を、見た目を変えずに Astro に移す
 - VRT を用意し、v3 と Astro のサイトを画面の幅ごと（スマートフォン・タブレット・デスクトップ）に比べる
 - 終わったと判断する条件: すべての幅で、VRT で v3 との差がない
+- 結果（2026-12-30）: VRT の7件（トップページの3つの幅、スクロールしたあとのヘッダー、モバイルのメニュー、ライトボックスの2つの幅）で、v3 と画素まで一致した（`maxDiffPixels: 0`）
+  - v3 のクラス名と DOM の構造を保った。Vue の scoped CSS と詳細度を揃えるため、`scopedStyleStrategy: 'attribute'` にした
+  - v3 の CSS は Tailwind v3（layer なし）が前提なので、`global.css` の v3 の CSS は `@layer base` に入れ、Tailwind v4 の utilities が勝つようにした
+  - `<html lang="ja">` を付けると、経歴の説明文の折り返しが v3 と変わった。v3 には `lang` がないので外した。付けるのは「その後の課題」に回す
+  - 作品・ロゴの画像は、v3 と同じく `public/` から加工せずに配信している。ヒーロー画像だけは `src/assets/` から読み込んでいる（加工はしない）
+  - 写真は `scripts/resize-photos.ts` で縮めてから `public/photos/` に置いた（6000x4000 → 2400x1600、12 枚で 97MB → 5.3MB）。v3 との画素の差が出るので、VRT では写真を mask している。長辺を 2400px にしたのは、3:2 の縦横比がずれず、表示の高さが v3 と一致するため（2560px では 2560x1707 になり、表示が 1px ずれた）
+  - v3 のままの不具合: モバイルのメニューを開くと、ヒーローの見出しがメニューの上に透けて重なる
 
 ### 3. 見た目の変わらない改善
 
@@ -84,6 +92,7 @@
 - ライトボックスを `<dialog>` で書く
 - フェードインを `IntersectionObserver` で書き、`prefers-reduced-motion` のときは動きを止める（今は各コンポーネントが `scroll` イベントを張っている）
 - meta と OG のタグを付ける（OG 画像は手で作った1枚）
+- 移植の間だけ外した Biome の a11y のルール（`biome.json` の `overrides`）を戻す。`useHtmlLang` は `lang` を付けるまで外したままにする
 - 終わったと判断する条件: VRT で v3 との差がない（画像の部分を除く）
 
 ### 4. 切り替え
@@ -150,6 +159,8 @@
 
 ### 見た目の改善
 
+- `<html lang="ja">` を付ける（日本語の折り返しとフォントの選び方が変わる）
+- モバイルのメニューの上に、ヒーローの見出しが透けて重なる不具合を直す
 - 見出しの大きさを `clamp()` で画面幅に合わせる
 - 日本語の改行を整える（`text-wrap: balance`・`pretty`、`word-break: auto-phrase`）
 - ヒーロー画像の srcset と、読み込み中の背景色

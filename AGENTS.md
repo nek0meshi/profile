@@ -11,6 +11,9 @@
 - `bun run build`: `dist/` に静的なファイルを出力する
 - `bun run check`: `astro check`（型検査）
 - `bun run lint` / `bun run lint:fix`: Biome（lint と整形）
+- `bun run test:vrt`: build して、Playwright で v3 のスクリーンショットと画素まで比べる（VRT）
+  - 基準は commit していない。初めに v3 を build してから（Node 22 で `cd v3 && npm ci && NUXT_APP_BASE_URL=/profile/ npx nuxt generate`）、`bun run test:vrt:baseline` で作る
+  - 初めて動かすときは `bunx playwright install chromium` も要る
 
 ## 構成
 
@@ -29,6 +32,7 @@
 - コンポーネントは `.astro` を基本にし、動く部分だけを React の island にする
 - 経歴・スキル・作品・写真は `src/content/` に書き、コンポーネントに埋め込まない
 - 画像は `src/assets/` に置き、`<Image>` で表示する
+- 写真は `bun scripts/resize-photos.ts <ファイル>... --out <ディレクトリ>` で縮めてから足す（長辺 2400px、JPEG の品質 85、EXIF を残す）。原本は commit しない
 - 色などのトークンは `src/styles/global.css` の `@theme` に置く
 - アニメーションは控えめにし、`prefers-reduced-motion` のときは止める
 - アクセシビリティに配慮する（リンクは `<a href>`、ボタンは `<button>`、`:focus-visible` を消さない）

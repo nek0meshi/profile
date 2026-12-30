@@ -1,7 +1,24 @@
 ---
+import AboutSection from '../components/AboutSection.astro'
+import AppFooter from '../components/AppFooter.astro'
+import AppHeader from '../components/AppHeader.tsx'
+import HeroSection from '../components/HeroSection.astro'
+import HistorySection from '../components/HistorySection.astro'
+import LinksSection from '../components/LinksSection.astro'
+import PhotosSection from '../components/PhotosSection.astro'
+import SkillsSection from '../components/SkillsSection.astro'
 import Base from '../layouts/Base.astro'
 ---
 
 <Base title="YUSHI WATANABE">
-  <h1 class="text-4xl">YUSHI WATANABE</h1>
+  <div>
+    <AppHeader client:load />
+    <HeroSection />
+    <AboutSection />
+    <HistorySection />
+    <SkillsSection />
+    <LinksSection />
+    <PhotosSection />
+    <AppFooter />
+  </div>
 </Base>

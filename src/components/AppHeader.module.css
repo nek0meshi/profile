@@ -1,0 +1,145 @@
+.header {
+  z-index: 8000;
+}
+
+.header .headerWrap > * {
+  transition: 1s;
+}
+
+.header.scrolled .headerWrap > * {
+  background-color: var(--main-1);
+}
+
+.headerContent {
+  position: absolute;
+  width: 100%;
+  padding-left: 30px;
+  padding-right: 30px;
+  height: 56px;
+}
+
+.headerContent a {
+  cursor: pointer;
+}
+
+.headerLinks {
+  display: flex;
+}
+
+@media (max-width: 768px) {
+  .headerLinks {
+    display: none;
+  }
+}
+
+.headerLinkA {
+  display: block;
+  position: relative;
+  text-decoration: none;
+}
+
+.headerLinkA::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  border-bottom: solid 2px var(--white);
+  transition: 0.5s;
+}
+
+.headerLinkA:hover::after {
+  transition: 0.5s;
+  width: 100%;
+}
+
+.hamburgerBar {
+  position: absolute;
+  width: 30px;
+  height: 2px;
+  background-color: #eee;
+  transition: 0.5s;
+}
+
+.hamburgerBar:nth-child(1) {
+  top: calc(50% - 10px);
+}
+
+.hamburgerBar:nth-child(2) {
+  top: 50%;
+}
+
+.hamburgerBar:nth-child(3) {
+  top: calc(50% + 10px);
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  height: 24px;
+  width: 24px;
+  z-index: 10000;
+}
+
+.hamburgerWrap {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .hamburgerWrap {
+    display: flex;
+  }
+}
+
+.hamburgerWrap.showModal .hamburgerBar {
+  background-color: #000;
+  transform: rotateZ(45deg);
+  transition: 0.5s;
+}
+
+.hamburgerWrap.showModal .hamburgerBar:nth-child(1) {
+  top: 50%;
+}
+
+.hamburgerWrap.showModal .hamburgerBar:nth-child(2) {
+  top: 50%;
+}
+
+.hamburgerWrap.showModal .hamburgerBar:nth-child(3) {
+  top: 50%;
+  transform: rotateZ(-45deg);
+}
+
+/* NavModal */
+.navModal {
+  position: fixed;
+  height: 100%;
+  width: 100%;
+  z-index: 9000;
+  background-color: rgba(255, 255, 255, 0.9);
+  transition: all 0.5s;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.navModal.show {
+  opacity: 1;
+  pointer-events: auto;
+  transition: all 0.5s;
+}
+
+/* biome-ignore lint/style/noDescendingSpecificity: v3 と同じ順に保ち、カスケードを変えない */
+.navModal * {
+  font-size: 30px;
+}
+
+.navModal a {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.navList {
+  height: 40%;
+}

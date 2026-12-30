@@ -1,0 +1,165 @@
+---
+import AppContainer from './AppContainer.astro'
+
+const base = import.meta.env.BASE_URL
+
+const links = [
+  {
+    title: '将棋盤',
+    url: 'https://github.com/nek0meshi/shogi-board',
+    description:
+      '将棋盤を製作。駒を動かしたり、相手の駒を取ったり、成ったりすることができる。' +
+      'TypeScriptやVue3のの学習も兼ねて製作。',
+    techStacks: ['Vue.js3', 'TypeScript'],
+    fileName: 'shogi.jpg',
+  },
+  {
+    title: 'Profile',
+    url: 'https://github.com/nek0meshi/profile',
+    description:
+      '本サイト。エンジニアとしてのスキル・経歴・リンク集の紹介や、HTML/CSSの学習のため製作。',
+    techStacks: ['HTML/CSS', 'Nuxt.js', 'SCSS'],
+    fileName: 'profile.jpg',
+  },
+  {
+    title: 'Tetris',
+    url: 'https://github.com/nek0meshi/tetris',
+    description: 'テトリスゲーム。TypeScript・Reactの学習のため製作。',
+    techStacks: ['TypeScript', 'React'],
+    fileName: 'tetris.jpg',
+  },
+  {
+    title: 'TODOリスト',
+    url: 'https://github.com/nek0meshi/todo-list',
+    description: '単純なTODOリスト。Go言語の学習のため製作。',
+    techStacks: ['Golang', 'Vue.js3', 'Bulma'],
+    fileName: 'todo-list.jpg',
+  },
+  {
+    title: 'タイピングゲーム',
+    url: 'https://github.com/nek0meshi/typing',
+    description:
+      '単純なタイピングゲーム。TypeScript・Vue.js3の学習のため製作。',
+    techStacks: ['Vue.js3', 'TypeScript'],
+    fileName: 'typing.jpg',
+  },
+  {
+    title: 'ブログ',
+    url: 'https://yushi-dev.hatenablog.com/',
+    description:
+      '現職の入社後に始めたブログ。学習の記録としての記事が多く、イベント観覧や読んだ書籍に関する記事もある。はてなブログ。2020/06〜現在。',
+    techStacks: [],
+    fileName: 'hatenablog-logotype.svg',
+  },
+  {
+    title: 'Profile v1',
+    url: 'https://github.com/nek0meshi/profile/tree/master/v1',
+    description:
+      'プロフィールページの過去バージョン。エンジニアとしてのスキル・経歴・リンク集の紹介や、HTML/CSSの学習のため製作。',
+    techStacks: ['HTML/CSS', 'Nuxt.js', 'SCSS', 'bulma'],
+    fileName: 'profile-v1.jpg',
+  },
+]
+---
+
+<AppContainer id="links" title="LINKS" isGray>
+  <ul class="flex flex-row flex-wrap justify-between">
+    {links.map((link) => (
+      <li class="card-wrap link-card">
+        <a
+          href={link.url}
+          target="_blank"
+          class="p-5 flex flex-col items-center"
+          rel="noopener"
+        >
+          <h3 class="h3">{link.title}</h3>
+          <div class="card-content mb-3 self-stretch">
+            <img src={`${base}/links/${link.fileName}`} class="image" alt="" />
+            <div class="flex flex-col">
+              {link.techStacks.length > 0 && (
+                <p>{`${link.techStacks.join(', ')}。`}</p>
+              )}
+              <p class="description">{link.description}</p>
+            </div>
+          </div>
+          <small class="url">{link.url}</small>
+        </a>
+      </li>
+    ))}
+  </ul>
+</AppContainer>
+
+<style>
+.card-wrap,
+:where(.card-wrap) * {
+  text-align: left;
+  text-decoration: none;
+}
+
+.card-wrap {
+  background-color: #fff;
+  transition: 0.5s;
+}
+
+.card-wrap:hover {
+  box-shadow: 0 0 50px -10px var(--gray-2);
+  transition: 0.5s;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: row;
+}
+
+@media (max-width: 768px) {
+  .card-content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card-content * {
+    text-align: center;
+  }
+}
+
+.h3 {
+  border-bottom: solid var(--text-1) 1px;
+  margin-bottom: 25px;
+}
+
+.image {
+  height: 150px;
+  width: 150px;
+  object-fit: contain;
+  border: solid 1px var(--gray-3);
+  margin-right: 12px;
+}
+
+@media (max-width: 768px) {
+  .image {
+    margin-right: 0;
+    margin-bottom: 12px;
+    height: auto;
+    min-width: 80%;
+  }
+}
+
+.url {
+  width: 100%;
+  font-size: 12px;
+  text-align: center;
+  color: var(--gray-2);
+  word-wrap: break-word;
+}
+
+.link-card {
+  width: calc(50% - 15px);
+  margin-bottom: 50px;
+}
+
+@media (max-width: 1024px) {
+  .link-card {
+    width: 100%;
+  }
+}
+</style>

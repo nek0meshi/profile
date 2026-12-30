@@ -4,6 +4,7 @@
   "exclude": ["dist", "v1", "v2", "v3"],
   "compilerOptions": {
     "jsx": "react-jsx",
-    "jsxImportSource": "react"
+    "jsxImportSource": "react",
+    "types": ["bun"]
   }
 }

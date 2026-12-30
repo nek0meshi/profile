@@ -1,0 +1,23 @@
+---
+import AppContainer from './AppContainer.astro'
+import Photos from './Photos.tsx'
+
+const photos = [
+  'DSC03381.jpeg',
+  'DSC04099.JPG',
+  'DSC04722.JPG',
+  'DSC04772.JPG',
+  'DSC08398.JPG',
+  'DSC06286.JPG',
+  'DSC08311.JPG',
+  'DSC01744.jpeg',
+  'DSC01992.jpeg',
+  'DSC02177.jpeg',
+  'DSC02182.jpeg',
+  'DSC04930.JPG',
+]
+---
+
+<AppContainer id="photos" title="PHOTOS">
+  <Photos client:visible base={import.meta.env.BASE_URL} photos={photos} />
+</AppContainer>

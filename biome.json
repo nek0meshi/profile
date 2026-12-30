@@ -11,6 +11,9 @@
   "css": {
     "parser": {
       "tailwindDirectives": true
+    },
+    "formatter": {
+      "quoteStyle": "single"
     }
   },
   "formatter": {
@@ -42,5 +45,30 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["src/components/AppHeader.tsx", "src/components/Photos.tsx"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "useValidAnchor": "off",
+            "useKeyWithClickEvents": "off",
+            "noStaticElementInteractions": "off",
+            "useAltText": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layouts/Base.astro"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "useHtmlLang": "off"
+          }
+        }
+      }
+    }
+  ]
 }

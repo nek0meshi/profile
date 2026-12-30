@@ -1,0 +1,19 @@
+version: 2
+updates:
+  # npm のパッケージ（bun.lock）。週1回、まとめて1つの PR にする
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns: ['*']
+
+  # GitHub Actions のバージョン。週1回、まとめて1つの PR にする
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']

@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test'
 
-// 動きのテスト。見た目は vrt.spec.ts で v3 と比べる。こちらは Astro 側だけで動かす（playwright.config.ts）
+// 動きのテスト。見た目は vrt.spec.ts で確かめる
 // island が動き出すまで待つ（動き出すと ssr 属性が外れる）
 const waitForIslands = async (page: Page) => {
   await page.waitForFunction(

@@ -10,3 +10,9 @@ dist/
 tests/__screenshots__/
 test-results/
 playwright-report/
+
+# ワークツリーごとの設定（scripts/worktree/setup.sh が書く）
+.worktree-slot
+
+# 管理のセッションの状態（.claude/agents/issue-manager.md）
+.agents/

@@ -52,17 +52,5 @@
         "organizeImports": "on"
       }
     }
-  },
-  "overrides": [
-    {
-      "includes": ["src/layouts/Base.astro"],
-      "linter": {
-        "rules": {
-          "a11y": {
-            "useHtmlLang": "off"
-          }
-        }
-      }
-    }
-  ]
+  }
 }

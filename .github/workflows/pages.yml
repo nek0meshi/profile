@@ -1,38 +1,43 @@
 name: Pages
 
+# master への push で、Astro のサイトを build して GitHub Pages に公開する
+# リポジトリの Settings → Pages の配信元を「GitHub Actions」にしておく必要がある
 on:
   push:
-    branches:
-      - gh-pages-release
-      - master
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 公開は同時に1つだけ動かす。途中の公開は止めない
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: moonrepo/setup-toolchain@v0
         with:
-          node-version-file: 'v3/.tool-versions'
-          cache: 'npm'
-          cache-dependency-path: 'v3/package-lock.json'
-      - run: npm ci
-        working-directory: v3
-      - run: npm run generate:gh-pages
-        working-directory: v3
-      - uses: actions/setup-node@v3
+          auto-install: true
+      - uses: actions/configure-pages@v6
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - uses: actions/upload-pages-artifact@v5
         with:
-          node-version-file: 'v1/.tool-versions'
-          cache: 'yarn'
-          cache-dependency-path: 'v1/frontend/yarn.lock'
-      - run: make generate-gh-pages
-        working-directory: v1
-      - run: |
-          git add -A
-          if ! git diff --cached --quiet
-          then
-            git config --global user.email "nekmeshi@gmail.com"
-            git config --global user.name "nek0meshi"
-            git rev-parse HEAD | xargs git commit -m $1
-            git push origin HEAD:gh-pages -f
-          fi
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

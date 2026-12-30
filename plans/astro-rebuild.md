@@ -108,16 +108,21 @@
 
 ### 4. 切り替え
 
-- デプロイを `actions/deploy-pages` に変え、`gh-pages` ブランチへの force push をやめる
-- Dependabot を入れる
-- 公開する
+- デプロイを `actions/deploy-pages` に変え、`gh-pages` ブランチへの force push をやめる（`.github/workflows/pages.yml`）
+- Dependabot を入れる（`.github/dependabot.yml`。bun と GitHub Actions を、週1回、それぞれまとめて1つの PR に）
+- v1 の配信をやめ、作品の一覧から「Profile v1」を消す（2026-12-30 に決めた。「v1〜v3 の扱い」の節）
+  - そのため、トップページの VRT は v3 と一致しなくなった（LINKS のカード1枚分だけ短い）。v3 との比較は「3.」までで役目を終えた
+- 公開する手順
+  1. push して PR を作る
+  2. リポジトリの持ち主が、Settings → Pages の配信元を「Deploy from a branch」から「GitHub Actions」に変える
+  3. リポジトリの持ち主が、PR を master にマージする。マージで `pages.yml` が動いて公開される
 - 終わったと判断する条件: `https://nek0meshi.github.io/profile/` で Astro のサイトが表示される
 
 ### 5. 片付け
 
 公開して問題がないと確かめた後に行う。Astro のサイトに問題が出たときに、すぐ v3 に戻せるようにするため。
 
-- v1 と v3 を凍結する（「v1〜v3 の扱い」の節）
+- v3 を凍結する（「v1〜v3 の扱い」の節）
 - `v1/`〜`v3/`、`Makefile`、`v2-ci.yml`・`v3-ci.yml` を消す
 - README を Astro のサイトに合わせる
 - 終わったと判断する条件: CI とデプロイが Astro のサイトだけを build する
@@ -127,9 +132,9 @@
 - 作業の間は v1〜v3 に手を付けない
 - 片付けで、次を行う
   1. tag `v3-final` を打つ。v1〜v3 のコードへのリンク先にする
-  2. v1 と v3 の build 済みのファイルを、`public/v1/`・`public/v3/` に置いて凍結する。URL は `/profile/v1/`・`/profile/v3/` にする
+  2. v3 の build 済みのファイルを `public/v3/` に置いて凍結する。URL は `/profile/v3/` にする
      - 各ページに `<meta name="robots" content="noindex">` を入れ、古い経歴が検索に出ないようにする
-     - v1 は今も `/profile/v1/` で公開されていて、作品の一覧（`v3/components/page-parts/LinksSection.vue`）からリンクされている。また v1 は Node 16（サポート終了済み、`v1/.tool-versions`）で build していて、build を続けるといちばん壊れやすい
+     - v1 は凍結しない。「4. 切り替え」で配信をやめ、作品の一覧からも消した（2026-12-30 に決めた）
   3. ソースを消す。git の履歴と tag から戻せる
   4. 作品の一覧と README のリンクを、凍結したページか tag の URL に変える
 - v2 は今のデプロイで build されておらず、配信されていない（`.github/workflows/pages.yml`）。凍結しない

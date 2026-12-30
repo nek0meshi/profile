@@ -46,13 +46,3 @@
   description: 現職の入社後に始めたブログ。学習の記録としての記事が多く、イベント観覧や読んだ書籍に関する記事もある。はてなブログ。2020/06〜現在。
   techStacks: []
   image: ../assets/links/hatenablog-logotype.svg
-- id: profile-v1
-  title: Profile v1
-  url: https://github.com/nek0meshi/profile/tree/master/v1
-  description: プロフィールページの過去バージョン。エンジニアとしてのスキル・経歴・リンク集の紹介や、HTML/CSSの学習のため製作。
-  techStacks:
-    - HTML/CSS
-    - Nuxt.js
-    - SCSS
-    - bulma
-  image: ../assets/links/profile-v1.jpg

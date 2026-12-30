@@ -23,6 +23,9 @@
 - `src/components/`: セクションごとの `.astro` と、React の island（`.tsx`）
 - `src/scripts/`: ブラウザで動く小さなスクリプト（フェードインなど）
 - `scripts/`: 手元で使うスクリプト（写真を縮める、OG 画像を作る）
+  - `scripts/worktree/`: ワークツリーを作る・消す
+  - `scripts/agents/`: 管理のセッションが使う見張りと設定
+- `.claude/agents/`: issue を進めるセッションの定義（`issue-manager`・`issue-worker`）
 - `src/content/`: 経歴・スキル・作品・写真のデータ
 - `src/assets/`: 画像（`<Image>` で最適化する）
 - `src/styles/global.css`: Tailwind の読み込みと `@theme`
@@ -49,6 +52,21 @@
   - `bugfix/`: 不具合の修正
   - `hotfix/`: 公開中のページの急ぎの修正
   - `chore/`: 依存の更新、設定、ドキュメントなど、上の3つに当たらないもの
+- issue から作るブランチは、接頭辞の後に issue の番号を入れる: `<接頭辞>/<issue の番号>-<内容>`（例: `bugfix/12-footer-year`）
 - コミットメッセージは Conventional Commits にする。type は英語、説明は日本語で書く（例: `feat: 写真のライトボックスを追加`）
   - type は `feat`・`fix`・`docs`・`style`・`refactor`・`perf`・`test`・`chore`・`ci`・`build`
 - PR は squash せずにマージする。ブランチのコミットがそのまま `master` に残るので、各コミットを上の形式で書く
+- 作業は、`scripts/worktree/setup.sh <ブランチ名>` で作ったワークツリーで行う。本体の clone ではファイルを変えない。`git worktree add` を直接使わない
+  - 本体の clone は `~/private/profile/main`。ワークツリーは同じ階層の `~/private/profile/<ブランチ名の / を - にしたもの>` にできる
+  - setup.sh は、ワークツリーに枠の番号を割り当てる（`.worktree-slot`）。port は枠から決まる: dev・preview は 4321 + 枠、テストのサーバーは 4401 + 枠（本体の clone は枠 0）
+  - 終わったら `scripts/worktree/teardown.sh <ブランチ名>` で消す
+
+## issue
+
+- 改善や修正は、1件1課題の issue にする（テンプレート `.github/ISSUE_TEMPLATE/task.md`。目的・やること・やらないこと・受け入れ条件）
+- 状態はラベルで持つ
+  - `status: discussion`: 方針を話している
+  - `status: ready`: 方針が決まり、作業のセッションが着手してよい。付けるのはユーザー
+  - `status: in-progress`: 作業のセッションが進めている
+  - `status: blocked`: 作業のセッションが聞きたいことがある（issue のコメントにある）。着手の前でも途中でも付く。ユーザーが答えたら `status: ready` に戻す
+- 管理のセッション（本体の clone で `claude --agent issue-manager`。モデルは Sonnet）が `status: ready` の issue を見つけ、issue ごとに作業のセッション（`claude --agent issue-worker '#<番号> を進めて'`）を起動する。PR の本文には `Closes #<番号>` を書く

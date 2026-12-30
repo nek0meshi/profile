@@ -1,0 +1,7 @@
+# 管理のセッション（.claude/agents/issue-manager.md）の設定。scripts/agents/wait-change.sh が読む
+
+# 同時に動かす作業のセッションの上限
+MAX_WORKERS=2
+
+# issue と PR を見る間隔（秒）
+INTERVAL=300

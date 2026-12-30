@@ -2,7 +2,7 @@
 # 作業用のワークツリーを作る。
 # 使い方: scripts/worktree/setup.sh <ブランチ名>
 # - origin/master から <ブランチ名> を切り、本体の clone と同じ階層の <ブランチ名の / を - にしたもの> に置く
-#   例: 本体が ~/private/profile/main なら、feature/foo → ~/private/profile/feature-foo
+#   例: feature/foo → ../feature-foo
 # - bun install を流す
 # - 枠の番号（1 から）を、ほかのワークツリーと重ならないように選び、.worktree-slot に書く
 #   port は枠の番号から決まる（本体の clone は枠 0）。astro.config.ts と playwright.config.ts が読む

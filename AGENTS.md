@@ -15,6 +15,10 @@
   - 基準は commit していない。見た目を変える前に `bun run test:vrt:baseline` で作る
   - 初めて動かすときは `bunx playwright install chromium` も要る
 - `bun run test:e2e`: build して、Playwright で動き（ライトボックス・メニュー・フェードインなど）を確かめる
+- `bun scripts/pr-screenshots.ts <名前> [--path <ページ>] [--selector <セレクタ>] [--base <ref>]`: PR に貼る before / after のスクリーンショットを撮る
+  - before は `master`（`--base` で変えられる）のビルド、after は今の作業ツリーのビルド。どちらもモバイル（375px）とデスクトップ（1280px）で、アニメーションを止めて撮る
+  - `--selector` を付けると、その要素だけを撮る（例: `--selector footer`、`--selector '.link-card:has-text("将棋盤")'`）。なければページ全体
+  - 出力は `.pr-screenshots/<名前>-<mobile|desktop>-<before|after>.png`（commit しない）
 
 ## 構成
 
@@ -22,7 +26,7 @@
 - `src/layouts/`: レイアウト（meta・OG のタグ）
 - `src/components/`: セクションごとの `.astro` と、React の island（`.tsx`）
 - `src/scripts/`: ブラウザで動く小さなスクリプト（フェードインなど）
-- `scripts/`: 手元で使うスクリプト（写真を縮める、OG 画像を作る）
+- `scripts/`: 手元で使うスクリプト（写真を縮める、OG 画像を作る、PR に貼るスクリーンショットを撮る）
   - `scripts/worktree/`: ワークツリーを作る・消す
   - `scripts/agents/`: 管理のセッションが使う見張りと設定
 - `.claude/agents/`: issue を進めるセッションの定義（`issue-manager`・`issue-worker`）
@@ -43,6 +47,10 @@
 - アクセシビリティに配慮する（リンクは `<a href>`、ボタンは `<button>`、`:focus-visible` を消さない）
 - 依存は `bun add`（開発用は `bun add -d`）で足す。`package.json` を手で編集しない
 - 実装のたびに `bun run lint:fix` を実行する
+- 見た目が変わる PR には、before / after のスクリーンショットを貼る
+  1. `bun scripts/pr-screenshots.ts` で撮る。変わる所が小さいときは、`--selector` でその所だけを撮る
+  2. PR の本文に before / after の表を書き、画像は `![<説明>](./.pr-screenshots/<ファイル名>)` で参照する
+  3. `gh pr edit <番号> --body-file <本文> --attach ./.pr-screenshots/<ファイル名> ...` で貼る。`--attach` で上げた画像の URL に、本文の参照が自動で書き換わる（gh 2.99 以降が要る）
 
 ## Git
 

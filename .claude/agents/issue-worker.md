@@ -45,6 +45,7 @@ issue を1件受け持って、PR がマージされるまで進める。
 
 1. commit する（Conventional Commits。type は英語、説明は日本語）
 2. push して PR を作る。PR の本文は `~/dotfiles/docs/pull-request.md` に従い、`Closes #<番号>` を書く。受け入れ条件ごとに、確かめた結果を「確認方法」に書く
+   - 見た目が変わるなら、AGENTS.md の「決まり」の手順で before / after のスクリーンショットを撮り、PR に貼る
 3. 同じターンで、pr-watch スキルの `watch` で PR を見張る
 
 ## 5. マージまで

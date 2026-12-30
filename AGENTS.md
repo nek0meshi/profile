@@ -14,12 +14,15 @@
 - `bun run test:vrt`: build して、Playwright で v3 のスクリーンショットと画素まで比べる（VRT）
   - 基準は commit していない。初めに v3 を build してから（Node 22 で `cd v3 && npm ci && NUXT_APP_BASE_URL=/profile/ npx nuxt generate`）、`bun run test:vrt:baseline` で作る
   - 初めて動かすときは `bunx playwright install chromium` も要る
+- `bun run test:e2e`: build して、Playwright で動き（ライトボックス・メニュー・フェードインなど）を確かめる
 
 ## 構成
 
 - `src/pages/`: ページ
 - `src/layouts/`: レイアウト（meta・OG のタグ）
 - `src/components/`: セクションごとの `.astro` と、React の island（`.tsx`）
+- `src/scripts/`: ブラウザで動く小さなスクリプト（フェードインなど）
+- `scripts/`: 手元で使うスクリプト（写真を縮める、OG 画像を作る）
 - `src/content/`: 経歴・スキル・作品・写真のデータ
 - `src/assets/`: 画像（`<Image>` で最適化する）
 - `src/styles/global.css`: Tailwind の読み込みと `@theme`
@@ -30,7 +33,7 @@
 
 - 対象はモダンブラウザ。レスポンシブにする（モバイル・タブレット・デスクトップ）
 - コンポーネントは `.astro` を基本にし、動く部分だけを React の island にする
-- 経歴・スキル・作品・写真は `src/content/` に書き、コンポーネントに埋め込まない
+- 経歴・スキル・作品・写真は `src/content/*.yaml` に書き、コンポーネントに埋め込まない。表示の順は YAML に書いた順で、読むときは `src/content.ts` の `getOrderedData` を使う（`getCollection` は id の順に返す）
 - 画像は `src/assets/` に置き、`<Image>` で表示する
 - 写真は `bun scripts/resize-photos.ts <ファイル>... --out <ディレクトリ>` で縮めてから足す（長辺 2400px、JPEG の品質 85、EXIF を残す）。原本は commit しない
 - 色などのトークンは `src/styles/global.css` の `@theme` に置く
@@ -38,7 +41,7 @@
 - アクセシビリティに配慮する（リンクは `<a href>`、ボタンは `<button>`、`:focus-visible` を消さない）
 - 依存は `bun add`（開発用は `bun add -d`）で足す。`package.json` を手で編集しない
 - 実装のたびに `bun run lint:fix` を実行する
-- 「2. 移植」の間は、見た目を v3 と同じに保つ（`plans/astro-rebuild.md`）
+- 「4. 切り替え」までは、見た目を v3 と同じに保つ（`plans/astro-rebuild.md`）
 
 ## Git
 

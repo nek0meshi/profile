@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import styles from './AppHeader.module.css'
 
 const links = [
@@ -12,22 +12,10 @@ const links = [
 const cx = (...classes: (string | false | undefined)[]) =>
   classes.filter(Boolean).join(' ')
 
-const scrollLink = (href: string) => {
-  const target = document.querySelector<HTMLElement>(href)
-
-  if (!target) {
-    return
-  }
-
-  window.scrollTo({
-    top: target.offsetTop - 80,
-    behavior: 'smooth',
-  })
-}
-
 export default function AppHeader() {
   const [showNavModal, setShowNavModal] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const navModalId = useId()
 
   useEffect(() => {
     const onScroll = () => {
@@ -44,6 +32,22 @@ export default function AppHeader() {
 
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => {
+    if (!showNavModal) {
+      return
+    }
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowNavModal(false)
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [showNavModal])
 
   return (
     <header
@@ -65,7 +69,7 @@ export default function AppHeader() {
             <li key={link.label}>
               <a
                 className={cx(styles.headerLinkA, 'text-white')}
-                onClick={() => scrollLink(link.href)}
+                href={link.href}
               >
                 {link.label}
               </a>
@@ -80,28 +84,38 @@ export default function AppHeader() {
             showNavModal && styles.showModal,
           )}
         >
-          <a
+          <button
+            type="button"
             className={styles.hamburger}
+            aria-label="メニュー"
+            aria-expanded={showNavModal}
+            aria-controls={navModalId}
             onClick={() => setShowNavModal(!showNavModal)}
           >
             <span className={styles.hamburgerBar} />
             <span className={styles.hamburgerBar} />
             <span className={styles.hamburgerBar} />
-          </a>
+          </button>
         </nav>
       </div>
+      {/* 背景をクリックすると閉じる。キーボードでは Esc で閉じる */}
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: 背景のクリックで閉じるだけ */}
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: キーボードでは Esc で閉じる */}
       <div
         className={cx(
           styles.navModal,
           showNavModal && styles.show,
           'flex justify-center items-center',
         )}
+        id={navModalId}
+        // 閉じている間は、中のリンクにフォーカスが移らないようにする
+        inert={!showNavModal}
         onClick={() => setShowNavModal(false)}
       >
         <ul className={cx(styles.navList, 'flex flex-col justify-between')}>
           {links.map((link) => (
             <li key={link.label}>
-              <a onClick={() => scrollLink(link.href)}>{link.label}</a>
+              <a href={link.href}>{link.label}</a>
             </li>
           ))}
         </ul>

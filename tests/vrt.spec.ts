@@ -14,8 +14,28 @@ const SHOW_FADE_IN = `
   }
 `
 
-// 写真は Astro 側だけ縮めているので（scripts/resize-photos.ts）、画素は比べない。位置と大きさは比べる
-const maskPhotos = (page: Page) => [page.locator('img[src*="photos/"]')]
+// 写真と作品の画像は Astro 側だけ縮めて変換しているので、画素は比べない。位置と大きさは比べる
+const maskPhotos = (page: Page) => [
+  page.locator('section:has(#photos) img'),
+  page.locator('.card-content img'),
+]
+
+// loading="lazy" の画像も読み込んでから撮る
+const loadAllImages = async (page: Page) => {
+  await page.evaluate(async () => {
+    const images = [...document.querySelectorAll('img')]
+    for (const img of images) {
+      img.loading = 'eager'
+    }
+    await Promise.all(
+      images.map((img) =>
+        img.complete
+          ? null
+          : new Promise((r) => img.addEventListener('load', r, { once: true })),
+      ),
+    )
+  })
+}
 
 for (const viewport of viewports) {
   test(`トップページ（${viewport.name}）`, async ({ page }) => {
@@ -26,6 +46,7 @@ for (const viewport of viewports) {
     await page.goto('./', { waitUntil: 'load' })
     await page.addStyleTag({ content: SHOW_FADE_IN })
     await page.evaluate(() => document.fonts.ready)
+    await loadAllImages(page)
 
     await expect(page).toHaveScreenshot(`top-${viewport.name}.png`, {
       fullPage: true,
@@ -54,7 +75,7 @@ test('スクロールしたあとのヘッダー（desktop）', async ({ page })
 test('メニューを開いた状態（mobile）', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto('./', { waitUntil: 'load' })
-  await page.locator('nav a').click()
+  await page.locator('nav a, nav button').click()
   // メニューの transition（0.5s）を待つ
   await page.waitForTimeout(800)
 

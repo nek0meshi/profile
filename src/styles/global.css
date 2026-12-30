@@ -56,4 +56,15 @@
     text-decoration: underline;
     color: var(--main-2);
   }
+
+  /* ヘッダーのリンク（#about など）で飛んだとき、固定のヘッダーに見出しが隠れないようにする（v3 は JS で 80px ずらしていた） */
+  .section-title {
+    scroll-margin-top: 80px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 }

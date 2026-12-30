@@ -19,6 +19,8 @@ export default defineConfig({
   projects: [
     {
       name: 'v3',
+      // v3 は VRT の基準を作るためだけに使う
+      testMatch: 'vrt.spec.ts',
       use: { baseURL: `http://localhost:${V3_PORT}/profile/` },
     },
     {

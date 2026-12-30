@@ -1,65 +1,9 @@
 ---
+import { Image } from 'astro:assets'
+import { getOrderedData } from '../content'
 import AppContainer from './AppContainer.astro'
 
-const base = import.meta.env.BASE_URL
-
-const links = [
-  {
-    title: '将棋盤',
-    url: 'https://github.com/nek0meshi/shogi-board',
-    description:
-      '将棋盤を製作。駒を動かしたり、相手の駒を取ったり、成ったりすることができる。' +
-      'TypeScriptやVue3のの学習も兼ねて製作。',
-    techStacks: ['Vue.js3', 'TypeScript'],
-    fileName: 'shogi.jpg',
-  },
-  {
-    title: 'Profile',
-    url: 'https://github.com/nek0meshi/profile',
-    description:
-      '本サイト。エンジニアとしてのスキル・経歴・リンク集の紹介や、HTML/CSSの学習のため製作。',
-    techStacks: ['HTML/CSS', 'Nuxt.js', 'SCSS'],
-    fileName: 'profile.jpg',
-  },
-  {
-    title: 'Tetris',
-    url: 'https://github.com/nek0meshi/tetris',
-    description: 'テトリスゲーム。TypeScript・Reactの学習のため製作。',
-    techStacks: ['TypeScript', 'React'],
-    fileName: 'tetris.jpg',
-  },
-  {
-    title: 'TODOリスト',
-    url: 'https://github.com/nek0meshi/todo-list',
-    description: '単純なTODOリスト。Go言語の学習のため製作。',
-    techStacks: ['Golang', 'Vue.js3', 'Bulma'],
-    fileName: 'todo-list.jpg',
-  },
-  {
-    title: 'タイピングゲーム',
-    url: 'https://github.com/nek0meshi/typing',
-    description:
-      '単純なタイピングゲーム。TypeScript・Vue.js3の学習のため製作。',
-    techStacks: ['Vue.js3', 'TypeScript'],
-    fileName: 'typing.jpg',
-  },
-  {
-    title: 'ブログ',
-    url: 'https://yushi-dev.hatenablog.com/',
-    description:
-      '現職の入社後に始めたブログ。学習の記録としての記事が多く、イベント観覧や読んだ書籍に関する記事もある。はてなブログ。2020/06〜現在。',
-    techStacks: [],
-    fileName: 'hatenablog-logotype.svg',
-  },
-  {
-    title: 'Profile v1',
-    url: 'https://github.com/nek0meshi/profile/tree/master/v1',
-    description:
-      'プロフィールページの過去バージョン。エンジニアとしてのスキル・経歴・リンク集の紹介や、HTML/CSSの学習のため製作。',
-    techStacks: ['HTML/CSS', 'Nuxt.js', 'SCSS', 'bulma'],
-    fileName: 'profile-v1.jpg',
-  },
-]
+const links = await getOrderedData('works')
 ---
 
 <AppContainer id="links" title="LINKS" isGray>
@@ -74,7 +18,19 @@ const links = [
         >
           <h3 class="h3">{link.title}</h3>
           <div class="card-content mb-3 self-stretch">
-            <img src={`${base}/links/${link.fileName}`} class="image" alt="" />
+            {link.image.format === 'svg' ? (
+              <Image src={link.image} class="image" alt="" loading="lazy" />
+            ) : (
+              <Image
+                src={link.image}
+                class="image"
+                alt=""
+                width={600}
+                widths={[300, 600]}
+                sizes="(max-width: 768px) 80vw, 150px"
+                loading="lazy"
+              />
+            )}
             <div class="flex flex-col">
               {link.techStacks.length > 0 && (
                 <p>{`${link.techStacks.join(', ')}。`}</p>

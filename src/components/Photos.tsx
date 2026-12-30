@@ -1,23 +1,42 @@
-import { useState } from 'react'
+import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
 import styles from './Photos.module.css'
+
+export type Photo = {
+  alt: string
+  thumb: {
+    src: string
+    srcSet: string
+    sizes: string
+    width: number
+    height: number
+  }
+  full: string
+}
 
 const cx = (...classes: (string | false | undefined)[]) =>
   classes.filter(Boolean).join(' ')
 
-// v3 の LightBox は、閉じるときに 0.5 秒でフェードアウトする
+// 閉じるときに 0.5 秒でフェードアウトする（v3 と同じ）
 const LEAVE_MS = 500
 
-type Props = {
-  base: string
-  photos: string[]
-}
-
-export default function Photos({ base, photos }: Props) {
+export default function Photos({ photos }: { photos: Photo[] }) {
+  const dialogRef = useRef<HTMLDialogElement>(null)
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
   const [leaving, setLeaving] = useState(false)
 
   const hasPhoto = (val: number) => val >= 0 && val < photos.length
-  const pathOf = (photo: string) => `${base}/photos/${photo}`
+  const hasLeft = selectedIndex !== null && hasPhoto(selectedIndex - 1)
+  const hasRight = selectedIndex !== null && hasPhoto(selectedIndex + 1)
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+
+    if (selectedIndex !== null && dialog && !dialog.open) {
+      dialog.showModal()
+      // 開いたときのフォーカスは、矢印のボタンではなくダイアログに置く
+      dialog.focus()
+    }
+  }, [selectedIndex])
 
   const go = (val: number) => {
     const newVal = (selectedIndex ?? 0) + val
@@ -30,49 +49,86 @@ export default function Photos({ base, photos }: Props) {
   }
 
   const close = () => {
+    if (leaving) {
+      return
+    }
+
     setLeaving(true)
     setTimeout(() => {
+      dialogRef.current?.close()
       setSelectedIndex(null)
       setLeaving(false)
     }, LEAVE_MS)
   }
 
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'ArrowLeft') {
+      go(-1)
+    } else if (e.key === 'ArrowRight') {
+      go(1)
+    }
+  }
+
+  const selected = selectedIndex === null ? null : photos[selectedIndex]
+
   return (
     <>
       <ul className="flex flex-row flex-wrap justify-between">
         {photos.map((photo, index) => (
-          <li key={photo} className={styles.photoCard}>
-            <img src={pathOf(photo)} onClick={() => setSelectedIndex(index)} />
+          <li key={photo.thumb.src} className={styles.photoCard}>
+            <button
+              type="button"
+              className={styles.thumbButton}
+              aria-label={`写真を拡大する（${index + 1}/${photos.length}）`}
+              onClick={() => setSelectedIndex(index)}
+            >
+              <img
+                src={photo.thumb.src}
+                srcSet={photo.thumb.srcSet}
+                sizes={photo.thumb.sizes}
+                width={photo.thumb.width}
+                height={photo.thumb.height}
+                alt={photo.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
           </li>
         ))}
       </ul>
-      <div
-        className={cx(
-          styles.lightBox,
-          leaving && styles.leaving,
-          'flex flex-row justify-around items-center',
-        )}
-        style={{ display: selectedIndex === null ? 'none' : undefined }}
+      {/* 写真の外（黒い部分）をクリックすると閉じる。キーボードでは Esc で閉じる（dialog の cancel） */}
+      <dialog
+        ref={dialogRef}
+        className={cx(styles.lightBox, leaving && styles.leaving)}
+        aria-label="写真"
+        tabIndex={-1}
         onClick={close}
+        onCancel={(e) => {
+          e.preventDefault()
+          close()
+        }}
+        onKeyDown={onKeyDown}
       >
         <button
           type="button"
           className={cx(
             styles.arrowButton,
             styles.leftArrow,
-            selectedIndex !== null &&
-              hasPhoto(selectedIndex - 1) &&
-              styles.hasNext,
+            hasLeft && styles.hasNext,
           )}
+          aria-label="前の写真"
+          aria-disabled={!hasLeft}
           onClick={(e) => {
             e.stopPropagation()
             go(-1)
           }}
         />
-        {selectedIndex !== null && (
+        {selected && (
+          // biome-ignore lint/a11y/useKeyWithClickEvents: 写真のクリックで閉じないよう止めるだけ。キーボードの操作はない
           <img
             className={styles.image}
-            src={pathOf(photos[selectedIndex])}
+            src={selected.full}
+            alt={selected.alt}
             onClick={(e) => e.stopPropagation()}
           />
         )}
@@ -81,16 +137,16 @@ export default function Photos({ base, photos }: Props) {
           className={cx(
             styles.arrowButton,
             styles.rightArrow,
-            selectedIndex !== null &&
-              hasPhoto(selectedIndex + 1) &&
-              styles.hasNext,
+            hasRight && styles.hasNext,
           )}
+          aria-label="次の写真"
+          aria-disabled={!hasRight}
           onClick={(e) => {
             e.stopPropagation()
             go(1)
           }}
         />
-      </div>
+      </dialog>
     </>
   )
 }

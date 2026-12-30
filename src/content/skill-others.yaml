@@ -1,0 +1,40 @@
+- id: DB設計
+  name: DB設計
+- id: SQL
+  name: SQL
+- id: Java
+  name: Java
+- id: C++
+  name: C++
+- id: "C#"
+  name: "C#"
+- id: Objective-C
+  name: Objective-C
+- id: Go
+  name: Go
+- id: AngularJS
+  name: AngularJS
+- id: Nuxt.js
+  name: Nuxt.js
+- id: Next.js
+  name: Next.js
+- id: Vite
+  name: Vite
+- id: Styled Components
+  name: Styled Components
+- id: MUI
+  name: MUI
+- id: AWS
+  name: AWS
+- id: Line Messaging API
+  name: Line Messaging API
+- id: LIFF
+  name: LIFF
+- id: Docker
+  name: Docker
+- id: Vagrant
+  name: Vagrant
+- id: GitHub
+  name: GitHub
+- id: GitLab
+  name: GitLab

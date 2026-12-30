@@ -6,7 +6,7 @@ const viewports = [
   { name: 'desktop', width: 1280, height: 800 },
 ]
 
-// v3 も Astro も、スクロールするまでカードが opacity: 0 のままなので、表示した状態で比べる
+// スクロールするまでカードが opacity: 0 のままなので、表示した状態で比べる
 const SHOW_FADE_IN = `
   .history-card-fade-in, .skill-card-fade-in {
     opacity: 1 !important;
@@ -14,7 +14,7 @@ const SHOW_FADE_IN = `
   }
 `
 
-// 写真と作品の画像は Astro 側だけ縮めて変換しているので、画素は比べない。位置と大きさは比べる
+// 写真と作品の画像は、変換の結果が sharp の版で変わりうるので、画素は比べない。位置と大きさは比べる
 const maskPhotos = (page: Page) => [
   page.locator('section:has(#photos) img'),
   page.locator('.card-content img'),

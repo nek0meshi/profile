@@ -6,7 +6,7 @@ node_modules/
 dist/
 .astro/
 
-# Playwright（VRT の基準は v3 から作るので commit しない）
+# Playwright（VRT の基準は、見た目を変える前に手元で作るので commit しない）
 tests/__screenshots__/
 test-results/
 playwright-report/

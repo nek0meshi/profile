@@ -1,6 +1,6 @@
 # Profile
 
-個人のプロフィールページ（https://nek0meshi.github.io/profile/）。Astro で作り直している途中で、計画と進み具合は `plans/astro-rebuild.md` にある。
+個人のプロフィールページ（https://nek0meshi.github.io/profile/）。Astro で作っている。作り直しの計画と、その後の課題は `plans/astro-rebuild.md` にある。過去の版（v1〜v3）のコードは tag `v3-final` にある。
 
 ## コマンド
 
@@ -11,8 +11,8 @@
 - `bun run build`: `dist/` に静的なファイルを出力する
 - `bun run check`: `astro check`（型検査）
 - `bun run lint` / `bun run lint:fix`: Biome（lint と整形）
-- `bun run test:vrt`: build して、Playwright で v3 のスクリーンショットと画素まで比べる（VRT）
-  - 基準は commit していない。初めに v3 を build してから（Node 22 で `cd v3 && npm ci && NUXT_APP_BASE_URL=/profile/ npx nuxt generate`）、`bun run test:vrt:baseline` で作る
+- `bun run test:vrt`: build して、Playwright で基準のスクリーンショットと画素まで比べる（VRT）
+  - 基準は commit していない。見た目を変える前に `bun run test:vrt:baseline` で作る
   - 初めて動かすときは `bunx playwright install chromium` も要る
 - `bun run test:e2e`: build して、Playwright で動き（ライトボックス・メニュー・フェードインなど）を確かめる
 
@@ -27,7 +27,6 @@
 - `src/assets/`: 画像（`<Image>` で最適化する）
 - `src/styles/global.css`: Tailwind の読み込みと `@theme`
 - `public/`: 加工せずに配信するファイル（favicon など）
-- `v1/`〜`v3/`: 過去の版。作り直しの間は手を付けない。片付けで消す
 
 ## 決まり
 
@@ -41,7 +40,6 @@
 - アクセシビリティに配慮する（リンクは `<a href>`、ボタンは `<button>`、`:focus-visible` を消さない）
 - 依存は `bun add`（開発用は `bun add -d`）で足す。`package.json` を手で編集しない
 - 実装のたびに `bun run lint:fix` を実行する
-- 「4. 切り替え」までは、見た目を v3 と同じに保つ（`plans/astro-rebuild.md`）
 
 ## Git
 

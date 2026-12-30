@@ -9,9 +9,9 @@
     "check": "bun --bun astro check",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
-    "test:vrt": "bun run build && playwright test tests/vrt.spec.ts --project=astro",
-    "test:vrt:baseline": "playwright test tests/vrt.spec.ts --project=v3 --update-snapshots",
-    "test:e2e": "bun run build && playwright test tests/behavior.spec.ts --project=astro"
+    "test:vrt": "bun run build && playwright test tests/vrt.spec.ts",
+    "test:vrt:baseline": "bun run build && playwright test tests/vrt.spec.ts --update-snapshots",
+    "test:e2e": "bun run build && playwright test tests/behavior.spec.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",

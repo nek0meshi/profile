@@ -65,7 +65,7 @@
   - type は `feat`・`fix`・`docs`・`style`・`refactor`・`perf`・`test`・`chore`・`ci`・`build`
 - PR は squash せずにマージする。ブランチのコミットがそのまま `master` に残るので、各コミットを上の形式で書く
 - 作業は、`scripts/worktree/setup.sh <ブランチ名>` で作ったワークツリーで行う。本体の clone ではファイルを変えない。`git worktree add` を直接使わない
-  - 本体の clone は `~/private/profile/main`。ワークツリーは同じ階層の `~/private/profile/<ブランチ名の / を - にしたもの>` にできる
+  - ワークツリーは、本体の clone と同じ階層の `<ブランチ名の / を - にしたもの>` にできる
   - setup.sh は、ワークツリーに枠の番号を割り当てる（`.worktree-slot`）。port は枠から決まる: dev・preview は 4321 + 枠、テストのサーバーは 4401 + 枠（本体の clone は枠 0）
   - 終わったら `scripts/worktree/teardown.sh <ブランチ名>` で消す
 

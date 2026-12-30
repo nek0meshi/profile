@@ -1,7 +1,7 @@
 - id: shogi-board
   title: 将棋盤
   url: https://github.com/nek0meshi/shogi-board
-  description: 将棋盤を製作。駒を動かしたり、相手の駒を取ったり、成ったりすることができる。TypeScriptやVue3のの学習も兼ねて製作。
+  description: 将棋盤を製作。駒を動かしたり、相手の駒を取ったり、成ったりすることができる。TypeScriptやVue3の学習も兼ねて製作。
   techStacks:
     - Vue.js3
     - TypeScript

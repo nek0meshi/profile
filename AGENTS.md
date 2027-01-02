@@ -19,6 +19,7 @@
   - before は `origin/master`（撮る前に fetch する。`--base` で変えられる）のビルド、after は今の作業ツリーのビルド。どちらもモバイル（375px）とデスクトップ（1280px）で、アニメーションを止めて撮る
   - `--selector` を付けると、その要素だけを撮る（例: `--selector footer`、`--selector '.link-card:has-text("将棋盤")'`）。なければページ全体
   - 出力は `.pr-screenshots/<名前>-<mobile|desktop>-<before|after>.png`（commit しない）
+- `bun scripts/check-self-contained.ts`: エージェントの定義・スクリプト・CI・AGENTS.md が、repo の外（個人の環境の道具・設定・スキル）に依存していないかを確かめる。CI でも動く
 
 ## 構成
 
@@ -28,7 +29,7 @@
 - `src/scripts/`: ブラウザで動く小さなスクリプト（フェードインなど）
 - `scripts/`: 手元で使うスクリプト（写真を縮める、OG 画像を作る、PR に貼るスクリーンショットを撮る）
   - `scripts/worktree/`: ワークツリーを作る・消す
-  - `scripts/agents/`: 管理のセッションが使う見張りと設定
+  - `scripts/agents/`: 管理のセッションと作業のセッションが使う見張りと設定（`wait-change.sh`・`wait-pr.sh`・`config`）
 - `.claude/agents/`: issue を進めるセッションの定義（`issue-manager`・`issue-worker`）
 - `src/content/`: 経歴・スキル・作品・写真のデータ
 - `src/assets/`: 画像（`<Image>` で最適化する）
@@ -51,6 +52,10 @@
   1. `bun scripts/pr-screenshots.ts` で撮る。変わる所が小さいときは、`--selector` でその所だけを撮る
   2. PR の本文に before / after の表を書き、画像は `![<説明>](./.pr-screenshots/<ファイル名>)` で参照する
   3. `gh pr edit <番号> --body-file <本文> --attach ./.pr-screenshots/<ファイル名> ...` で貼る。`--attach` で上げた画像の URL に、本文の参照が自動で書き換わる（gh 2.99 以降が要る）
+- エージェントの定義（`.claude/agents/`）・スクリプト・CI・この文書は、repo の中のファイルと、`.prototools` のツール・`gh`・`git`・`jq`・`claude` だけで動くように書く。個人の環境にある道具・設定・スキルを参照しない
+  - 要るものは repo の中に置く（手順は `.claude/agents/`、見張りは `scripts/agents/`、PR の本文の形は `.github/pull_request_template.md`）
+  - 例外は herdr だけ（管理のセッションが作業のセッションを起動するのに使う）。例外を足すときは、`scripts/check-self-contained.ts` の `ALLOW` に理由と一緒に足す
+  - 守れているかは `bun scripts/check-self-contained.ts` が確かめる。ただし、repo の外のパス・個人の設定の置き場の名前・スキル・知っている道具の名前で探すだけなので、それ以外の依存は見逃す
 
 ## Git
 

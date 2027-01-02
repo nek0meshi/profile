@@ -9,6 +9,9 @@ const links: {
   bdColor?: string
   // 円の内側の余白。X のロゴは、利用の決まりで上下左右に同じ幅の余白を取る
   padding?: string
+  // 円の拡大率。黒の円はフッターの濃い背景にまぎれて小さく見えるため、少し大きくする。
+  // レイアウトの寸法ではなく scale で変え、ほかのロゴの位置を動かさない
+  scale?: number
 }[] = [
   {
     title: 'github',
@@ -19,9 +22,11 @@ const links: {
   {
     title: 'X',
     url: 'https://x.com/yushi0dev',
-    // 公式の素材（https://about.x.com/en/who-we-are/brand-toolkit の X logo）の logo.svg を、黒の版にしたもの
-    imageFileName: 'x-logo-black.svg',
+    // 公式の素材（https://about.x.com/en/who-we-are/brand-toolkit の X logo）の logo.svg のまま（白の塗り）
+    imageFileName: 'x-logo-white.svg',
+    bdColor: '#000',
     padding: '10px',
+    scale: 1.08,
   },
   {
     title: 'hatena-blog',
@@ -36,15 +41,21 @@ const links: {
     {links.map((link) => (
       <li>
         <a href={link.url} target="_blank" rel="noopener">
-          <img
-            src={`${base}/logo/${link.imageFileName}`}
-            alt={link.title}
+          {/* 円は img ではなく外の span に持たせる。img に border-radius と padding を一緒に付けると、ロゴの絵も内側の円で切れる */}
+          <span
             class="link-logo"
             style={{
               'background-color': link.bdColor || '#fff',
               padding: link.padding,
+              scale: link.scale,
             }}
-          />
+          >
+            <img
+              src={`${base}/logo/${link.imageFileName}`}
+              alt={link.title}
+              class="link-logo-image"
+            />
+          </span>
         </a>
       </li>
     ))}
@@ -73,13 +84,21 @@ footer {
 }
 
 .link-logo {
+  display: block;
   background-color: #fff;
   height: 50px;
   width: 50px;
   border-radius: 100%;
+  overflow: hidden;
+  transition: 0.5s;
+}
+
+.link-logo-image {
+  display: block;
+  height: 100%;
+  width: 100%;
   /* ロゴの縦横の比を保つ（X のロゴは 1200×1227 で、正方形ではない） */
   object-fit: contain;
-  transition: 0.5s;
 }
 
 .link-logo:hover {

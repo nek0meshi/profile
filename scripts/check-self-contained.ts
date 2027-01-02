@@ -5,6 +5,8 @@
 // - 見つけたら、ファイル・行・理由を出して 1 で終わる
 // - 依存を認めるものは ALLOW に足す。足すときは、なぜ認めるかを書く
 
+import { readFileSync } from 'node:fs'
+
 type Rule = { pattern: RegExp; reason: string; only?: RegExp }
 
 const TARGETS =
@@ -51,7 +53,7 @@ const files = Bun.spawnSync([
 const found: string[] = []
 
 for (const file of files) {
-  const lines = (await Bun.file(file).text()).split('\n')
+  const lines = readFileSync(file, 'utf8').split('\n')
   lines.forEach((line, i) => {
     if (ALLOW.some((a) => a.pattern.test(line.trim()))) {
       return

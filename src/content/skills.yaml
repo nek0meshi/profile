@@ -1,6 +1,6 @@
 - id: typescript
   title: TypeScript
-  description: React・Next.js を利用したフロントエンドの開発。既存のシステムへの TypeScript・React の導入。
+  description: React・Next.js等を利用したフルスタックでの開発。
 - id: ai
   title: AI活用
   description: Claude Codeを利用した開発、LLMを活用した機能の開発。

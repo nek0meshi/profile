@@ -7,6 +7,8 @@ const links: {
   url: string
   imageFileName: string
   bdColor?: string
+  // 円の内側の余白。X のロゴは、利用の決まりで上下左右に同じ幅の余白を取る
+  padding?: string
 }[] = [
   {
     title: 'github',
@@ -15,9 +17,11 @@ const links: {
     bdColor: '#000',
   },
   {
-    title: 'twitter',
-    url: 'https://twitter.com/yushi0dev',
-    imageFileName: 'Twitter social icons - circle - blue.png',
+    title: 'X',
+    url: 'https://x.com/yushi0dev',
+    // 公式の素材（https://about.x.com/en/who-we-are/brand-toolkit の X logo）の logo.svg を、黒の版にしたもの
+    imageFileName: 'x-logo-black.svg',
+    padding: '10px',
   },
   {
     title: 'hatena-blog',
@@ -36,7 +40,10 @@ const links: {
             src={`${base}/logo/${link.imageFileName}`}
             alt={link.title}
             class="link-logo"
-            style={{ 'background-color': link.bdColor || '#fff' }}
+            style={{
+              'background-color': link.bdColor || '#fff',
+              padding: link.padding,
+            }}
           />
         </a>
       </li>
@@ -70,6 +77,8 @@ footer {
   height: 50px;
   width: 50px;
   border-radius: 100%;
+  /* ロゴの縦横の比を保つ（X のロゴは 1200×1227 で、正方形ではない） */
+  object-fit: contain;
   transition: 0.5s;
 }
 

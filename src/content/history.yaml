@@ -31,7 +31,7 @@
     - Objective-C
 - id: silett
   title: 株式会社Silett
-  period: 2016/12~2017/12
+  period: 2016/12〜2017/12
   description: 研究室の同期の起業に参加した。自社制作の対話システムを活用したアプリケーション制作に携わった。スマホアプリのクライアント部、サーバ部、インフラ周りなどを担当した。
   techStacks:
     - iOS/swift

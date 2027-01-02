@@ -1,7 +1,11 @@
-# 管理のセッション（.claude/agents/issue-manager.md）の設定。scripts/agents/wait-change.sh が読む
+# 管理のセッション（.claude/agents/issue-manager.md）と作業のセッション（.claude/agents/issue-worker.md）の設定。
+# scripts/agents/wait-change.sh と scripts/agents/wait-pr.sh が読む
 
 # 同時に動かす作業のセッションの上限
 MAX_WORKERS=2
 
-# issue と PR を見る間隔（秒）
+# issue と PR を見る間隔（秒）。wait-change.sh が使う
 INTERVAL=300
+
+# 作業のセッションが自分の PR を見る間隔（秒）。wait-pr.sh が使う
+PR_INTERVAL=60

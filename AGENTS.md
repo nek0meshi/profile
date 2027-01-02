@@ -30,7 +30,7 @@
 - `scripts/`: 手元で使うスクリプト（写真を縮める、OG 画像を作る、PR に貼るスクリーンショットを撮る）
   - `scripts/worktree/`: ワークツリーを作る・消す
   - `scripts/agents/`: 管理のセッションと作業のセッションが使う見張りと設定（`wait-change.sh`・`wait-pr.sh`・`config`）
-- `.claude/agents/`: issue を進めるセッションの定義（`issue-manager`・`issue-worker`）
+- `.claude/agents/`: issue を進めるセッションの定義（`issue-manager`・`issue-worker`）と、作業のセッションが呼ぶレビュー担当のサブエージェント（`pr-reviewer`）
 - `src/content/`: 経歴・スキル・作品・写真のデータ
 - `src/assets/`: 画像（`<Image>` で最適化する）
 - `src/styles/global.css`: Tailwind の読み込みと `@theme`

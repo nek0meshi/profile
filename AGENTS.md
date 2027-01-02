@@ -16,7 +16,7 @@
   - 初めて動かすときは `bunx playwright install chromium` も要る
 - `bun run test:e2e`: build して、Playwright で動き（ライトボックス・メニュー・フェードインなど）を確かめる
 - `bun scripts/pr-screenshots.ts <名前> [--path <ページ>] [--selector <セレクタ>] [--base <ref>]`: PR に貼る before / after のスクリーンショットを撮る
-  - before は `master`（`--base` で変えられる）のビルド、after は今の作業ツリーのビルド。どちらもモバイル（375px）とデスクトップ（1280px）で、アニメーションを止めて撮る
+  - before は `origin/master`（撮る前に fetch する。`--base` で変えられる）のビルド、after は今の作業ツリーのビルド。どちらもモバイル（375px）とデスクトップ（1280px）で、アニメーションを止めて撮る
   - `--selector` を付けると、その要素だけを撮る（例: `--selector footer`、`--selector '.link-card:has-text("将棋盤")'`）。なければページ全体
   - 出力は `.pr-screenshots/<名前>-<mobile|desktop>-<before|after>.png`（commit しない）
 

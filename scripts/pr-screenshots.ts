@@ -1,12 +1,12 @@
 // PR に貼る before / after のスクリーンショットを撮る
-// before は base（既定は master）のビルド、after は今の作業ツリーのビルド。同じ viewport・同じ条件で撮る
+// before は base（既定は origin/master）のビルド、after は今の作業ツリーのビルド。同じ viewport・同じ条件で撮る
 //
 // 使い方: bun scripts/pr-screenshots.ts <名前> [--path <ページ>] [--selector <セレクタ>] [--base <ref>]
 //   <名前>      出力のファイル名に使う（例: footer）
 //   --path      /profile/ からのページのパス（既定: ./）
 //   --selector  その要素だけを撮る（Playwright のセレクタ。例: 'footer'、'.card-content:has-text("将棋盤")'）。
 //               なければページ全体を撮る
-//   --base      before にする ref（既定: master）
+//   --base      before にする ref（既定: origin/master。origin/ で始まるときは、先に fetch する）
 //
 // 出力: .pr-screenshots/<名前>-<viewport>-before.png / -after.png（viewport は mobile・desktop）
 // port はテストのサーバーと同じ 4401 + 枠（.worktree-slot。本体の clone は枠 0）
@@ -30,7 +30,7 @@ const { values, positionals } = parseArgs({
   options: {
     path: { type: 'string', default: './' },
     selector: { type: 'string' },
-    base: { type: 'string', default: 'master' },
+    base: { type: 'string', default: 'origin/master' },
   },
 })
 
@@ -68,6 +68,11 @@ const build = (cwd: string, outDir: string) =>
 
 // base の ref を一時ディレクトリに書き出して build する（git worktree は使わない）
 const buildBase = (ref: string, outDir: string) => {
+  // 手元の追跡ブランチが古いと、before が今の base とずれるので、先に最新にする
+  if (ref.startsWith('origin/')) {
+    run('git', ['fetch', 'origin', ref.slice('origin/'.length)], ROOT)
+  }
+
   const dir = mkdtempSync(join(tmpdir(), 'pr-screenshots-'))
 
   try {

@@ -79,7 +79,8 @@ export default function Photos({ photos }: { photos: Photo[] }) {
             <button
               type="button"
               className={styles.thumbButton}
-              aria-label={`写真を拡大する（${index + 1}/${photos.length}）`}
+              // button の名前は aria-label になり、中の img の alt は読まれない。写真の中身が分かるよう alt を入れる
+              aria-label={`${photo.alt}（${index + 1}/${photos.length}、拡大する）`}
               onClick={() => setSelectedIndex(index)}
             >
               <img

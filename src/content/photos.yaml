@@ -1,36 +1,27 @@
 - id: DSC03381
   image: ../assets/photos/DSC03381.jpeg
-  alt: ""
+  alt: 花畑
 - id: DSC04099
   image: ../assets/photos/DSC04099.JPG
-  alt: ""
+  alt: シャボン玉が舞う公園
 - id: DSC04722
   image: ../assets/photos/DSC04722.JPG
-  alt: ""
+  alt: 青空と電柱と木造の町並み
 - id: DSC04772
   image: ../assets/photos/DSC04772.JPG
-  alt: ""
+  alt: 森の小径のお地蔵様
 - id: DSC08398
   image: ../assets/photos/DSC08398.JPG
-  alt: ""
-- id: DSC06286
-  image: ../assets/photos/DSC06286.JPG
-  alt: ""
-- id: DSC08311
-  image: ../assets/photos/DSC08311.JPG
-  alt: ""
+  alt: カモ
 - id: DSC01744
   image: ../assets/photos/DSC01744.jpeg
-  alt: ""
-- id: DSC01992
-  image: ../assets/photos/DSC01992.jpeg
-  alt: ""
+  alt: レトロな乗用車
 - id: DSC02177
   image: ../assets/photos/DSC02177.jpeg
-  alt: ""
-- id: DSC02182
-  image: ../assets/photos/DSC02182.jpeg
-  alt: ""
+  alt: シロツメクサ
 - id: DSC04930
   image: ../assets/photos/DSC04930.JPG
-  alt: ""
+  alt: 小さなうさぎの人形
+- id: DSC00278
+  image: ../assets/photos/DSC00278.JPG
+  alt: ヴィクトリア・ピークの夕景

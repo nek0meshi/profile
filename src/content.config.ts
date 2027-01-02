@@ -65,7 +65,8 @@ const photos = defineCollection({
     z.object({
       order: z.number(),
       image: image(),
-      alt: z.string(),
+      // 画面読み上げで写真の中身が分かるよう、空にしない
+      alt: z.string().min(1),
     }),
 })
 

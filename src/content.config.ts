@@ -31,7 +31,6 @@ const skills = defineCollection({
   schema: z.object({
     order: z.number(),
     title: z.string(),
-    experience: z.string(),
     description: z.string(),
   }),
 })

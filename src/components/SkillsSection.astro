@@ -13,7 +13,6 @@ const skillOthers = (await getOrderedData('skillOthers')).map(
     {skills.map((skill) => (
       <li class="card-wrap skill-card skill-card-fade-in">
         <h3 class="h3 mb-2">{skill.title}</h3>
-        <p class="experience mb-1">{skill.experience}</p>
         <p class="description">{skill.description}</p>
       </li>
     ))}
@@ -46,11 +45,6 @@ fadeIn('.skill-card-fade-in')
   padding: 15px 20px;
   border: solid 1px var(--gray-3);
   border-radius: 10px;
-}
-
-.card-wrap .experience {
-  font-size: 14px;
-  font-weight: bold;
 }
 
 .skill-card {

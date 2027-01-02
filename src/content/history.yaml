@@ -1,6 +1,16 @@
+- id: immedio
+  title: 株式会社immedio
+  period: 2026/01〜現在
+  description: フルスタックエンジニアとして、インサイドセールスを支援する自社サービスの開発に携わっている。
+  techStacks:
+    - TypeScript
+    - React
+    - Next.js
+    - GCP
+    - Claude Code
 - id: freelance
   title: フリーランス
-  period: 2024/09〜現在
+  period: 2024/09〜2025/12
   description: フリーランスWebエンジニアとして活動している。
   techStacks:
     - Laravel

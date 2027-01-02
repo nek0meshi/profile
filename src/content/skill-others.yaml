@@ -1,5 +1,7 @@
-- id: DB設計
-  name: DB設計
+- id: PHP
+  name: PHP
+- id: Python
+  name: Python
 - id: SQL
   name: SQL
 - id: Java
@@ -8,26 +10,36 @@
   name: C++
 - id: "C#"
   name: "C#"
+- id: iOS/swift
+  name: iOS/swift
 - id: Objective-C
   name: Objective-C
 - id: Go
   name: Go
-- id: AngularJS
-  name: AngularJS
+- id: Laravel
+  name: Laravel
+- id: Vue.js
+  name: Vue.js
+- id: jQuery
+  name: jQuery
 - id: Nuxt.js
   name: Nuxt.js
 - id: Next.js
   name: Next.js
+- id: GraphQL
+  name: GraphQL
 - id: Vite
   name: Vite
+- id: HTML/CSS
+  name: HTML/CSS
+- id: Tailwind CSS
+  name: Tailwind CSS
 - id: Styled Components
   name: Styled Components
-- id: MUI
-  name: MUI
+- id: GCP
+  name: GCP
 - id: AWS
   name: AWS
-- id: Line Messaging API
-  name: Line Messaging API
 - id: LIFF
   name: LIFF
 - id: Docker

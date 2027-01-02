@@ -16,5 +16,6 @@ jobs:
           auto-install: true
       - run: bun install --frozen-lockfile
       - run: bun run lint
+      - run: bun scripts/check-self-contained.ts
       - run: bun run check
       - run: bun run build

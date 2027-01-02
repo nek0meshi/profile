@@ -71,7 +71,7 @@ mv ~/.claude/projects/-Users-yushiw-private-profile/memory ~/.claude/projects/-U
 3. `scripts/worktree/setup.sh <ブランチ名>` でワークツリーを作る（ブランチ名は `<接頭辞>/<issue の番号>-<内容>`）
 4. VRT の基準を作り（`bun run test:vrt:baseline`）、直し、`lint:fix`・`check`・`test:e2e`・`test:vrt` を通す。VRT が落ちたら、差が受け入れ条件の範囲かを確かめる
 5. commit・push して PR を作る。PR の本文に `Closes #<番号>` を書く
-6. pr-watch の `watch` で PR を見張り、レビューと CI の失敗に対応する。マージされたら終える
+6. `scripts/agents/wait-pr.sh` で PR を見張り、レビューと CI の失敗に対応する。マージされたら終える
 
 ## 課題の issue（下書き）
 
